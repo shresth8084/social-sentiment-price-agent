@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "mode": "direct-http",
+    "actor_runs": [],
+    "errors": [
+      "futu: skipped (needs APIFY_TOKEN - page is JS-rendered)"
+    ],
+    "lookback_days": 10,
+    "news": {
+      "exa": "skipped (no EXA_API_KEY)"
+    }
+  },
+  "metrics": {
+    "oos_predictions": 40,
+    "oos_sessions": 4,
+    "mae_return_model": 0.019701091103313757,
+    "mae_return_random_walk": 0.020491915636392567,
+    "mape_price_model": 0.0199200530918798,
+    "direction_hit_rate": 0.675,
+    "always_up_hit_rate": 0.525,
+    "coefficients(std)": "{\"log_mentions\": -0.01076, \"social_sent\": -0.00271, \"news_sent\": 0.0, \"news_count\": 0.0, \"ret_1d\": 0.0048, \"ret_5d\": -0.01029, \"is_krx\": 0.01237}"
+  }
+}
