@@ -15,7 +15,7 @@ from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .sentiment import engagement_weight, score
+from sentiment import engagement_weight, score
 
 SESSION = {"HKEX": ("Asia/Hong_Kong", 16, 0), "KRX": ("Asia/Seoul", 15, 30)}
 FEATURES = ["log_mentions", "social_sent", "news_sent", "news_count", "ret_1d", "ret_5d", "is_krx"]

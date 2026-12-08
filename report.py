@@ -88,7 +88,7 @@ th{{background:#f3f3f3}}td:first-child,td:nth-child(2){{text-align:left}}.pos{{c
     parts.append("""<p class="note">Read with care: the social window is only ~10 days, so the model sees a
     few dozen ticker-days. The random-walk baseline (tomorrow = today) is the bar to beat; the hit-rate is
     compared with an "always up" baseline. Predictions are logged to <code>output/predictions_log.csv</code>
-    and scored later with <code>python -m src.evaluate</code>.</p>""")
+    and scored later with <code>python evaluate.py</code>.</p>""")
 
     if not posts.empty:
         parts.append("<h2>Sample posts</h2><table><tr><th>ticker</th><th>source</th><th>time (UTC)</th><th>sent</th><th>text</th></tr>")

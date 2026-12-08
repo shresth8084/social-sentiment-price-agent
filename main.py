@@ -1,4 +1,4 @@
-"""Run the full pipeline:  python -m src.main"""
+"""Run the full pipeline:  python main.py"""
 from __future__ import annotations
 
 import json
@@ -8,10 +8,10 @@ from datetime import datetime, timezone
 import pandas as pd
 from dotenv import load_dotenv
 
-from . import config, ingest_news, ingest_social, model, prices, report
-from .sentiment import score
+import config, ingest_news, ingest_social, model, prices, report
+from sentiment import score
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(__file__)), "output")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
 
 
 def label(s: float) -> str:

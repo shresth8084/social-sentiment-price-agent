@@ -19,7 +19,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 
-from . import config
+import config
 
 H = {"User-Agent": config.USER_AGENT}
 KST = timezone(timedelta(hours=9))

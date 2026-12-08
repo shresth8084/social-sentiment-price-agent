@@ -1,11 +1,11 @@
-"""Score logged n+1 predictions against what actually happened:  python -m src.evaluate"""
+"""Score logged n+1 predictions against what actually happened:  python evaluate.py"""
 import os
 
 import pandas as pd
 
-from . import prices
+import prices
 
-LOG = os.path.join(os.path.dirname(os.path.dirname(__file__)), "output", "predictions_log.csv")
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "predictions_log.csv")
 
 
 def main():

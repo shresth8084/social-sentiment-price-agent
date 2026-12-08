@@ -60,7 +60,15 @@ author/channel follower counts. Without an `APIFY_TOKEN` the same pages are fetc
    earlier sessions and predicts the next one. It is compared against a **random-walk baseline**
    (tomorrow = today) and an "always up" direction baseline.
 6. **Checking results.** Every run appends its n+1 predictions to `output/predictions_log.csv`.
-   `python -m src.evaluate` downloads the realised closes and reports MAPE and direction hit-rate.
+   `python evaluate.py` downloads the realised closes and reports MAPE and direction hit-rate.
+
+## Files
+
+`config.py` (universe, sources), `ingest_social.py` (Apify / direct scraping), `ingest_news.py` (Exa),
+`prices.py` (prices, support/resistance), `sentiment.py`, `model.py` (alignment, walk-forward, n+1),
+`report.py`, `main.py` (pipeline), `evaluate.py` (score past predictions).
+`report.html`, `tickers_summary.csv|json`, `predictions_log.csv` and `run_meta.json` are the
+outputs of a sample run (direct-HTTP mode, no Apify/Exa keys).
 
 ## Run
 
@@ -68,8 +76,8 @@ author/channel follower counts. Without an `APIFY_TOKEN` the same pages are fetc
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # add APIFY_TOKEN and EXA_API_KEY
-python -m src.main          # writes output/report.html
-python -m src.evaluate      # after the next session: score the logged predictions
+python main.py              # writes output/report.html
+python evaluate.py          # after the next session: score the logged predictions
 ```
 
 ## Honest limitations
@@ -80,6 +88,6 @@ python -m src.evaluate      # after the next session: score the logged predictio
   scraping. That makes HKEX coverage depend on the Apify browser actor. Korean coverage
   (Naver) is dense.
 * A lexicon is a deliberate speed and portability trade-off. A multilingual transformer
-  (e.g. XLM-R sentiment) is a drop-in replacement for `src/sentiment.score`.
-* Telegram channels are configurable in `src/config.py`. Public channels that discuss these
+  (e.g. XLM-R sentiment) is a drop-in replacement for `sentiment.score`.
+* Telegram channels are configurable in `config.py`. Public channels that discuss these
   specific tickers daily are scarce.

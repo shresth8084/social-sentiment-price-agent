@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
-from . import config
+import config
 
 
 def collect() -> tuple[pd.DataFrame, dict]:
